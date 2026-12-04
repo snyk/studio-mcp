@@ -399,6 +399,132 @@ func TestSnykCodeTestHandler(t *testing.T) {
 	}
 }
 
+// ruleFilterSarif has two NonPqcEncryption results (Python, Go) and one DangerousEval result.
+const ruleFilterSarif = `{"runs":[{"tool":{"driver":{"rules":[{"id":"python/NonPqcEncryption","shortDescription":{"text":"Use of non-post-quantum cryptography"},"properties":{"cwe":["CWE-327"],"categories":["Security"]}},{"id":"go/NonPqcEncryption","shortDescription":{"text":"Use of non-post-quantum cryptography"},"properties":{"cwe":["CWE-327"],"categories":["Security"]}},{"id":"javascript/DangerousEval","shortDescription":{"text":"Code Injection"},"properties":{"cwe":["CWE-94"],"categories":["Security"]}}]}},"results":[{"ruleId":"python/NonPqcEncryption","level":"note","message":{"text":"Use of non-post-quantum cryptographic algorithm RSA."},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"keys.py"},"region":{"startLine":4,"startColumn":1}}}]},{"ruleId":"go/NonPqcEncryption","level":"note","message":{"text":"Use of non-post-quantum cryptographic algorithm ECDH."},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"main.go"},"region":{"startLine":9,"startColumn":1}}}]},{"ruleId":"javascript/DangerousEval","level":"warning","message":{"text":"Unsanitized input flows into eval."},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"app.js"},"region":{"startLine":10,"startColumn":5}}}]}]}]}`
+
+// callToolWithJSONArgs sends args through a JSON round trip, so arrays arrive as []any like in a real request.
+func callToolWithJSONArgs(t *testing.T, handler server.ToolHandlerFunc, args map[string]any) *mcp.CallToolResult {
+	t.Helper()
+	requestJSON, err := json.Marshal(map[string]any{"params": map[string]any{"arguments": args}})
+	require.NoError(t, err)
+	var request mcp.CallToolRequest
+	require.NoError(t, json.Unmarshal(requestJSON, &request))
+	result, err := handler(t.Context(), request)
+	require.NoError(t, err)
+	require.NotNil(t, result)
+	return result
+}
+
+func TestSnykCodeTestHandler_RuleIDs(t *testing.T) {
+	fixture := setupTestFixture(t)
+	fixture.mockCliOutput(ruleFilterSarif)
+	toolDef := getToolWithName(t, fixture.tools, ToolName.CodeTest)
+	handler := fixture.binding.defaultHandler(fixture.invocationContext, *toolDef)
+	tmpDir := t.TempDir()
+
+	testCases := []struct {
+		name          string
+		ruleIDs       any
+		expectedRules []string
+	}{
+		{
+			name:          "no rule_ids returns every finding",
+			ruleIDs:       nil,
+			expectedRules: []string{"python/NonPqcEncryption", "go/NonPqcEncryption", "javascript/DangerousEval"},
+		},
+		{
+			name:          "empty rule_ids returns every finding",
+			ruleIDs:       []string{},
+			expectedRules: []string{"python/NonPqcEncryption", "go/NonPqcEncryption", "javascript/DangerousEval"},
+		},
+		{
+			name:          "bare rule name returns it in every language",
+			ruleIDs:       []string{"NonPqcEncryption"},
+			expectedRules: []string{"python/NonPqcEncryption", "go/NonPqcEncryption"},
+		},
+		{
+			name:          "full rule ID returns only that rule",
+			ruleIDs:       []string{"javascript/DangerousEval"},
+			expectedRules: []string{"javascript/DangerousEval"},
+		},
+		{
+			name:          "unknown rule ID returns nothing",
+			ruleIDs:       []string{"python/DoesNotExist"},
+			expectedRules: []string{},
+		},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			args := map[string]any{"path": tmpDir}
+			if tc.ruleIDs != nil {
+				args["rule_ids"] = tc.ruleIDs
+			}
+			result := callToolWithJSONArgs(t, handler, args)
+			textContent, ok := result.Content[0].(mcp.TextContent)
+			require.True(t, ok)
+
+			var enhanced EnhancedScanResult
+			require.NoError(t, json.Unmarshal([]byte(strings.TrimSpace(textContent.Text)), &enhanced))
+			require.Equal(t, len(tc.expectedRules), enhanced.IssueCount)
+			gotRules := []string{}
+			for _, issue := range enhanced.Issues {
+				gotRules = append(gotRules, issue.ID)
+			}
+			require.ElementsMatch(t, tc.expectedRules, gotRules)
+		})
+	}
+}
+
+func TestSnykCodeTestHandler_PostProcessedParamsNeverReachCli(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("the argument-recording mock CLI is a POSIX shell script")
+	}
+	fixture := setupTestFixture(t)
+	argsFile := filepath.Join(t.TempDir(), "args.txt")
+	script := fmt.Sprintf("#!/bin/sh\nprintf '%%s\\n' \"$@\" > %q\necho '%s'\nexit 0\n", argsFile, ruleFilterSarif)
+	createMockSnykCliWithScript(t, fixture.snykCliPath, script)
+	toolDef := getToolWithName(t, fixture.tools, ToolName.CodeTest)
+	handler := fixture.binding.defaultHandler(fixture.invocationContext, *toolDef)
+	tmpDir := t.TempDir()
+
+	callToolWithJSONArgs(t, handler, map[string]any{
+		"path":            tmpDir,
+		"rule_ids":        []string{"NonPqcEncryption"},
+		"include_ignores": true,
+	})
+
+	recorded, err := os.ReadFile(argsFile)
+	require.NoError(t, err)
+	args := strings.Split(strings.TrimSpace(string(recorded)), "\n")
+	require.Subset(t, args, []string{"code", "test", "--sarif", tmpDir})
+	for _, arg := range args {
+		require.NotContains(t, arg, "rule-ids")
+		require.NotContains(t, arg, "rule_ids")
+		require.NotContains(t, arg, "include-ignores")
+	}
+}
+
+func TestToStringSlice(t *testing.T) {
+	testCases := []struct {
+		name     string
+		value    any
+		expected []string
+	}{
+		{name: "nil", value: nil, expected: nil},
+		{name: "JSON array of strings", value: []any{"a", "b"}, expected: []string{"a", "b"}},
+		{name: "string slice", value: []string{"a", "", "b"}, expected: []string{"a", "b"}},
+		{name: "non-string and empty entries are skipped", value: []any{"a", 1, "", true, "b"}, expected: []string{"a", "b"}},
+		{name: "a plain string is not a list", value: "a", expected: nil},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			require.Equal(t, tc.expected, toStringSlice(tc.value))
+		})
+	}
+}
+
 func TestSnykCodeAutoEnablement(t *testing.T) {
 	// Test the two-phase Snyk Code enablement feature:
 	// Phase 1: First call returns a prompt asking user for confirmation
@@ -1293,6 +1419,21 @@ func TestBuildCommand(t *testing.T) {
 				},
 			},
 			expected: []string{"snyk", "test"},
+		},
+		{
+			name:    "Array Parameters are never passed to the CLI",
+			cliPath: "snyk",
+			command: []string{"code", "test"},
+			convertedToolParams: map[string]convertedToolParameter{
+				"rule-ids": {
+					SnykMcpToolParameter: SnykMcpToolParameter{
+						Name: "rule-ids",
+						Type: "array",
+					},
+					value: []any{"NonPqcEncryption"},
+				},
+			},
+			expected: []string{"snyk", "code", "test"},
 		},
 	}
 

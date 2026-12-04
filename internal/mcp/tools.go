@@ -120,7 +120,7 @@ type SnykMcpToolParameter struct {
 var snykToolsJson string
 
 var (
-	outputMapperMap = map[string]func(logger *zerolog.Logger, result *EnhancedScanResult, workDir string, includeIgnores bool){
+	outputMapperMap = map[string]func(logger *zerolog.Logger, result *EnhancedScanResult, workDir string, opts MapOptions){
 		ScaOutputMapper:  extractSCAIssues,
 		CodeOutputMapper: extractSASTIssues,
 	}
@@ -264,12 +264,19 @@ func (m *McpLLMBinding) defaultHandler(invocationCtx workflow.InvocationContext,
 		if err != nil {
 			return nil, err
 		}
-		includeIgnores := false
-		if param, exists := params["include-ignores"]; exists && toolDef.Name == ToolName.CodeTest {
-			if value, parsable := param.value.(bool); value && parsable {
-				includeIgnores = true
-				// deleting the key to not include in the CLI run
-				delete(params, "include-ignores")
+		mapOpts := MapOptions{}
+		if toolDef.Name == ToolName.CodeTest {
+			if param, exists := params["include-ignores"]; exists {
+				if value, parsable := param.value.(bool); value && parsable {
+					mapOpts.IncludeIgnores = true
+					// deleting the key to not include in the CLI run
+					delete(params, "include-ignores")
+				}
+			}
+			if param, exists := params["rule-ids"]; exists {
+				mapOpts.RuleIDs = toStringSlice(param.value)
+				// applied in Go after the scan, never passed to the CLI
+				delete(params, "rule-ids")
 			}
 		}
 
@@ -310,7 +317,7 @@ func (m *McpLLMBinding) defaultHandler(invocationCtx workflow.InvocationContext,
 
 			// Try Snyk Code auto-enable for snyk-code-0005 error
 			if strings.Contains(strings.ToLower(output), CodeAutoEnablementError) && toolDef.Name == ToolName.CodeTest {
-				output, success = m.tryAutoEnableSnykCodeAndRetry(ctx, invocationCtx, &logger, workingDir, args, output, toolDef, includeIgnores)
+				output, success = m.tryAutoEnableSnykCodeAndRetry(ctx, invocationCtx, &logger, workingDir, args, output)
 			}
 
 			// Return error if not recovered (either non-code-0005 error or failed auto-enable/retry)
@@ -320,9 +327,30 @@ func (m *McpLLMBinding) defaultHandler(invocationCtx workflow.InvocationContext,
 		}
 
 		// Success path: enhance output and handle file output
-		output = m.enhanceOutput(&logger, toolDef, output, success, workingDir, includeIgnores)
+		output = m.enhanceOutput(&logger, toolDef, output, success, workingDir, mapOpts)
 		return m.handleSuccessOutput(invocationCtx, logger, workingDir, toolDef, output)
 	}
+}
+
+// toStringSlice converts a JSON array argument to a string slice,
+// skipping non-string and empty entries.
+func toStringSlice(value any) []string {
+	var out []string
+	switch v := value.(type) {
+	case []string:
+		for _, s := range v {
+			if s != "" {
+				out = append(out, s)
+			}
+		}
+	case []any:
+		for _, item := range v {
+			if s, ok := item.(string); ok && s != "" {
+				out = append(out, s)
+			}
+		}
+	}
+	return out
 }
 
 func handleFileOutput(logger zerolog.Logger, invocationCtx workflow.InvocationContext, workingDir string, toolDef SnykMcpToolsDefinition, toolOutput string) (string, error) {
@@ -346,14 +374,14 @@ func handleFileOutput(logger zerolog.Logger, invocationCtx workflow.InvocationCo
 }
 
 // enhanceOutput enhances the scan output with structured issue data
-func (m *McpLLMBinding) enhanceOutput(logger *zerolog.Logger, toolDef SnykMcpToolsDefinition, output string, success bool, workDir string, includeIgnores bool) string {
-	return mapScanResponse(logger, toolDef, output, success, workDir, includeIgnores)
+func (m *McpLLMBinding) enhanceOutput(logger *zerolog.Logger, toolDef SnykMcpToolsDefinition, output string, success bool, workDir string, opts MapOptions) string {
+	return mapScanResponse(logger, toolDef, output, success, workDir, opts)
 }
 
 // tryAutoEnableSnykCodeAndRetry handles Snyk Code enablement with user confirmation.
 // On first encounter, it prompts the user for confirmation. On subsequent calls (after user confirms),
 // it attempts to enable Snyk Code and retry the scan.
-func (m *McpLLMBinding) tryAutoEnableSnykCodeAndRetry(ctx context.Context, invocationCtx workflow.InvocationContext, logger *zerolog.Logger, workingDir string, args []string, output string, toolDef SnykMcpToolsDefinition, includeIgnores bool) (string, bool) {
+func (m *McpLLMBinding) tryAutoEnableSnykCodeAndRetry(ctx context.Context, invocationCtx workflow.InvocationContext, logger *zerolog.Logger, workingDir string, args []string, output string) (string, bool) {
 	config := invocationCtx.GetEngine().GetConfiguration()
 	orgId := config.GetString(configuration.ORGANIZATION)
 	appUrl := config.GetString(configuration.WEB_APP_URL)

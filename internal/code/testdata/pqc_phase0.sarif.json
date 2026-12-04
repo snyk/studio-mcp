@@ -1,0 +1,2983 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SnykCode",
+          "semanticVersion": "1.1309.1",
+          "version": "1.1309.1",
+          "informationUri": "https://docs.snyk.io/",
+          "rules": [
+            {
+              "id": "go/NonPqcEncryption",
+              "name": "NonPqcEncryption",
+              "shortDescription": {
+                "text": "Use of non-post-quantum cryptography"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "help": {
+                "markdown": "\n## Details\n\nPublic-key algorithms such as RSA, Diffie–Hellman and elliptic-curve cryptography are vulnerable to attacks from a sufficiently capable quantum computer. These attacks could expose encrypted data or allow forged digital signatures.\n\n## Best practices for prevention\n\n- Migrate to standardised post-quantum algorithms supported by your library and protocol, appropriate for key agreement or digital signatures.\n- Follow the [NSA PQC advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) to prioritise migration. Larger keys and interim approved curves do not provide post-quantum protection.",
+                "text": ""
+              },
+              "properties": {
+                "tags": [
+                  "go",
+                  "NonPqcEncryption",
+                  "Security"
+                ],
+                "categories": [
+                  "Security"
+                ],
+                "exampleCommitFixes": [],
+                "exampleCommitDescriptions": [],
+                "precision": "very-high",
+                "repoDatasetSize": 0,
+                "cwe": [
+                  "CWE-327"
+                ]
+              }
+            },
+            {
+              "id": "java/NonPqcEncryption",
+              "name": "NonPqcEncryption",
+              "shortDescription": {
+                "text": "Use of non-post-quantum cryptography"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "help": {
+                "markdown": "\n## Details\n\nPublic-key algorithms such as RSA, Diffie–Hellman and elliptic-curve cryptography are vulnerable to attacks from a sufficiently capable quantum computer. These attacks could expose encrypted data or allow forged digital signatures.\n\n## Best practices for prevention\n\n- Migrate to standardised post-quantum algorithms supported by your library and protocol, appropriate for key agreement or digital signatures.\n- Follow the [NSA PQC advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) to prioritise migration. Larger keys and interim approved curves do not provide post-quantum protection.",
+                "text": ""
+              },
+              "properties": {
+                "tags": [
+                  "java",
+                  "NonPqcEncryption",
+                  "Security"
+                ],
+                "categories": [
+                  "Security"
+                ],
+                "exampleCommitFixes": [],
+                "exampleCommitDescriptions": [],
+                "precision": "very-high",
+                "repoDatasetSize": 0,
+                "cwe": [
+                  "CWE-327"
+                ]
+              }
+            },
+            {
+              "id": "javascript/NonPqcEncryption",
+              "name": "NonPqcEncryption",
+              "shortDescription": {
+                "text": "Use of non-post-quantum cryptography"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "help": {
+                "markdown": "\n## Details\n\nPublic-key algorithms such as RSA, Diffie–Hellman and elliptic-curve cryptography are vulnerable to attacks from a sufficiently capable quantum computer. These attacks could expose encrypted data or allow forged digital signatures.\n\n## Best practices for prevention\n\n- Migrate to standardised post-quantum algorithms supported by your library and protocol, appropriate for key agreement or digital signatures.\n- Follow the [NSA PQC advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) to prioritise migration. Larger keys and interim approved curves do not provide post-quantum protection.",
+                "text": ""
+              },
+              "properties": {
+                "tags": [
+                  "javascript",
+                  "NonPqcEncryption",
+                  "Security"
+                ],
+                "categories": [
+                  "Security"
+                ],
+                "exampleCommitFixes": [],
+                "exampleCommitDescriptions": [],
+                "precision": "very-high",
+                "repoDatasetSize": 0,
+                "cwe": [
+                  "CWE-327"
+                ]
+              }
+            },
+            {
+              "id": "python/NonPqcEncryption",
+              "name": "NonPqcEncryption",
+              "shortDescription": {
+                "text": "Use of non-post-quantum cryptography"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "help": {
+                "markdown": "\n## Details\n\nPublic-key algorithms such as RSA, Diffie–Hellman and elliptic-curve cryptography are vulnerable to attacks from a sufficiently capable quantum computer. These attacks could expose encrypted data or allow forged digital signatures.\n\n## Best practices for prevention\n\n- Migrate to standardised post-quantum algorithms supported by your library and protocol, appropriate for key agreement or digital signatures.\n- Follow the [NSA PQC advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) to prioritise migration. Larger keys and interim approved curves do not provide post-quantum protection.",
+                "text": ""
+              },
+              "properties": {
+                "tags": [
+                  "python",
+                  "NonPqcEncryption",
+                  "Security"
+                ],
+                "categories": [
+                  "Security"
+                ],
+                "exampleCommitFixes": [],
+                "exampleCommitDescriptions": [],
+                "precision": "very-high",
+                "repoDatasetSize": 0,
+                "cwe": [
+                  "CWE-327"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "go/NonPqcEncryption",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/main.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 20,
+                  "startColumn": 9,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "714e98cbedf3b01b1b688b66c4fffd8a4c12916b36b69158f569a2acc908ca23",
+            "1": "b98882ec.c55d47e1.a2126a63.e22980a8.ebd5faa6.c6d781e9.aa6048bd.33bcb066.b98882ec.c55d47e1.a2126a63.e22980a8.ebd5faa6.c6d781e9.aa6048bd.33bcb066"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "go/main.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 20,
+                            "endLine": 20,
+                            "startColumn": 9,
+                            "endColumn": 24
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 231,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "go/NonPqcEncryption",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/main.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 30,
+                  "startColumn": 14,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "1ff0877ed7edc1828d4718cb3c649ab54aed9f62013ebaef742b41ab11ac2f5e",
+            "1": "b98882ec.5d8de7a9.a2126a63.e22980a8.ebd5faa6.67ab4541.aa6048bd.33bcb066.b98882ec.5d8de7a9.a2126a63.e22980a8.ebd5faa6.67ab4541.aa6048bd.33bcb066"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "go/main.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 30,
+                            "endLine": 30,
+                            "startColumn": 14,
+                            "endColumn": 29
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 231,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "go/NonPqcEncryption",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm ECDSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm ECDSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/main.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "endLine": 40,
+                  "startColumn": 14,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "49950cb707f867f8b0f454dc756f8fd4ca0a4cef1553194ffcbe5204b88ff218",
+            "1": "072ecc32.73eb5804.45df3e14.e22980a8.f1d9f854.67ab4541.860c51ff.faee8be2.072ecc32.73eb5804.45df3e14.e22980a8.f1d9f854.67ab4541.860c51ff.faee8be2"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "go/main.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 40,
+                            "endLine": 40,
+                            "startColumn": 14,
+                            "endColumn": 31
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 231,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "java/NonPqcEncryption",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm DH. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm DH. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/fixture/Keys.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 89,
+                  "endLine": 89,
+                  "startColumn": 9,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "ee20032398ab124d89dd1011fd0cdf8c9f07c5b42ae4072eb5e20953344bafeb",
+            "1": "4e361023.df6e08a7.55cff77a.e22980a8.fc03e9a8.80cb6bad.a3f0b3e7.54d46e25.4e361023.df6e08a7.55cff77a.e22980a8.fc03e9a8.80cb6bad.a3f0b3e7.54d46e25"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "java/src/main/java/fixture/Keys.java",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 89,
+                            "endLine": 89,
+                            "startColumn": 9,
+                            "endColumn": 23
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "javascript/NonPqcEncryption",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/keys.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 8,
+                  "startColumn": 10,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "1ed506077ed15770c3fe908eff199f0f7fc8450045e55677e51b20b3240e7a48",
+            "1": "37bc1bfe.7e3a3c2e.191eaf2b.e052b9a9.79a7d027.8020cfdf.cd61fc56.71520ffe.ae77ea27.4773f344.191eaf2b.7fbf82b4.0ca62dd6.5fce695c.cd61fc56.71520ffe"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "js/keys.js",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 8,
+                            "endLine": 8,
+                            "startColumn": 10,
+                            "endColumn": 36
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "javascript/NonPqcEncryption",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/keys.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 18,
+                  "startColumn": 26,
+                  "endColumn": 52
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "b980d5e1a1d8500a8a9ed1f69752d8a2171fea5c69b1c58a62597eb28b2d5b9f",
+            "1": "37bc1bfe.3f481afb.191eaf2b.d7919eeb.79a7d027.8020cfdf.cd61fc56.71520ffe.ae77ea27.4773f344.191eaf2b.7fbf82b4.0ca62dd6.5fce695c.cd61fc56.71520ffe"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "js/keys.js",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 18,
+                            "endLine": 18,
+                            "startColumn": 26,
+                            "endColumn": 52
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "javascript/NonPqcEncryption",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm EC. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm EC. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/keys.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 24,
+                  "endLine": 24,
+                  "startColumn": 26,
+                  "endColumn": 52
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "94891e73cc4bbf70a269bbd09ebae1105ff8027702557bb2879bc1734a68fcb6",
+            "1": "39616b5c.3f481afb.191eaf2b.d7919eeb.79a7d027.8020cfdf.cd61fc56.71520ffe.39616b5c.4773f344.191eaf2b.7fbf82b4.0ca62dd6.5fce695c.cd61fc56.71520ffe"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "js/keys.js",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 24,
+                            "endLine": 24,
+                            "startColumn": 26,
+                            "endColumn": 52
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "javascript/NonPqcEncryption",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/keys.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "endLine": 35,
+                  "startColumn": 16,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "bd61d23eaf0ccf10fa1d95ea644571ad5c46200b8afb59069372d049bf09c959",
+            "1": "37bc1bfe.883ce888.0be205a4.7fbf82b4.0ca62dd6.8020cfdf.cd61fc56.71520ffe.ae77ea27.4773f344.0be205a4.7fbf82b4.0ca62dd6.5fce695c.cd61fc56.71520ffe"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "js/keys.js",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 35,
+                            "endLine": 35,
+                            "startColumn": 16,
+                            "endColumn": 33
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "javascript/NonPqcEncryption",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/keys.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "endLine": 48,
+                  "startColumn": 10,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "5156ae0c089610ec16b92d78defd33ea483ba594c3500d3ee849c0945e951438",
+            "1": "37bc1bfe.7e3a3c2e.191eaf2b.768c0b8f.ef9f7d82.8020cfdf.cd61fc56.71520ffe.ae77ea27.4773f344.191eaf2b.7fbf82b4.0ca62dd6.5fce695c.cd61fc56.71520ffe"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "js/keys.js",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 48,
+                            "endLine": 48,
+                            "startColumn": 10,
+                            "endColumn": 36
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "javascript/NonPqcEncryption",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm EdDSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm EdDSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/keys.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "endLine": 42,
+                  "startColumn": 26,
+                  "endColumn": 52
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "8926d3af7850d4652208a5a51ed4838b7b6ec1520fc4d805435ff041da721b84",
+            "1": "37bc1bfe.3f481afb.191eaf2b.d7919eeb.ef9f7d82.1084fff0.cd61fc56.71520ffe.ae77ea27.4773f344.191eaf2b.7fbf82b4.0ca62dd6.5fce695c.cd61fc56.71520ffe"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "js/keys.js",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 42,
+                            "endLine": 42,
+                            "startColumn": 26,
+                            "endColumn": 52
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "javascript/NonPqcEncryption",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm DSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm DSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/keys.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "endLine": 53,
+                  "startColumn": 10,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "f583bab113f7cd6d34ba39824ae0f1b7e328ff4fa161c7f686944b5d0fed3fe6",
+            "1": "36f722b3.7e3a3c2e.191eaf2b.e052b9a9.79a7d027.8020cfdf.cd61fc56.fafb48fa.36f722b3.4773f344.191eaf2b.7fbf82b4.0ca62dd6.5fce695c.cd61fc56.fafb48fa"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "js/keys.js",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 53,
+                            "endLine": 53,
+                            "startColumn": 10,
+                            "endColumn": 36
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "javascript/NonPqcEncryption",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm DH. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm DH. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/keys.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 58,
+                  "endLine": 58,
+                  "startColumn": 14,
+                  "endColumn": 40
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "f35c3f5bbfc90467c4a39f0579b9445ff45ab8a37b8373d0152d7cb886d99c94",
+            "1": "37bc1bfe.26e08bbc.191eaf2b.cd4a6acf.3522ed00.8020cfdf.cd61fc56.71520ffe.ae77ea27.4773f344.191eaf2b.7fbf82b4.0ca62dd6.5fce695c.cd61fc56.71520ffe"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "js/keys.js",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 58,
+                            "endLine": 58,
+                            "startColumn": 14,
+                            "endColumn": 40
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "javascript/NonPqcEncryption",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm DH. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm DH. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/keys.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 64,
+                  "endLine": 64,
+                  "startColumn": 14,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "43955b5bdd53d8a68e5c30b181c34fe6904aae1716a7c8173c94ce023f79acd7",
+            "1": "37bc1bfe.883ce888.191eaf2b.d7919eeb.9791cab9.8020cfdf.cd61fc56.71520ffe.ae77ea27.4773f344.191eaf2b.7fbf82b4.0ca62dd6.5fce695c.cd61fc56.71520ffe"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "js/keys.js",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 64,
+                            "endLine": 64,
+                            "startColumn": 14,
+                            "endColumn": 37
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "python/NonPqcEncryption",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/keys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 11,
+                  "startColumn": 12,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "1": "8a30cfc6.1a384b99.ecb1cdb0.ec41c43f.d3062cf8.d50b0743.0a7337bb.0ecd8e99.8a30cfc6.1a384b99.ecb1cdb0.ec41c43f.d3062cf8.d50b0743.0a7337bb.0ecd8e99",
+            "0": "e0cc45c118b8398ff93c682f26c4767b737ddc66206e756a300225418eeec38b"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python/keys.py",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 11,
+                            "endLine": 11,
+                            "startColumn": 12,
+                            "endColumn": 36
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "python/NonPqcEncryption",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/keys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 26,
+                  "startColumn": 12,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "2841334f6cf4cb93e2c8e55d613f5504c129b7edc5b5652c92af7d7584a48435",
+            "1": "8a30cfc6.a756b8e7.ecb1cdb0.139c59a8.80a86350.32bdc5d9.47c09c87.0ecd8e99.8a30cfc6.a756b8e7.ecb1cdb0.139c59a8.80a86350.ba14daf2.47c09c87.0ecd8e99"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python/keys.py",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 26,
+                            "endLine": 26,
+                            "startColumn": 12,
+                            "endColumn": 32
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "python/NonPqcEncryption",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/keys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "endLine": 31,
+                  "startColumn": 11,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "ffb7ccdadf04fb427d296f5d9a24fe9a39896df2e8c73e7356a7645b931737bb",
+            "1": "8a30cfc6.1a384b99.ecb1cdb0.7ab1143e.30c69829.d50b0743.0a7337bb.0ecd8e99.8a30cfc6.1a384b99.ecb1cdb0.7ab1143e.30c69829.d50b0743.0a7337bb.0ecd8e99"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python/keys.py",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 31,
+                            "endLine": 31,
+                            "startColumn": 11,
+                            "endColumn": 35
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "python/NonPqcEncryption",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm EC. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm EC. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/keys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "endLine": 37,
+                  "startColumn": 11,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "a45433624aa6e896a3b9d00ce4f87c0798e04d0282c959d52827bccc61beccb5",
+            "1": "8a30cfc6.fa8d4f82.85ec23ad.139c59a8.30c69829.9bc416ac.988ef97b.785ee129.8a30cfc6.fa8d4f82.85ec23ad.139c59a8.30c69829.9bc416ac.988ef97b.785ee129"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python/keys.py",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 37,
+                            "endLine": 37,
+                            "startColumn": 11,
+                            "endColumn": 34
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "python/NonPqcEncryption",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm EC. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm EC. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/keys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 49,
+                  "endLine": 49,
+                  "startColumn": 11,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "1bc4276ebbb0fc5f92d522f823f12e1165baa5a1a926b5cbbdb1ff5e8ab8a217",
+            "1": "8a30cfc6.fa8d4f82.85ec23ad.139c59a8.30c69829.9bc416ac.0a7337bb.c63bb5fd.8a30cfc6.fa8d4f82.85ec23ad.139c59a8.30c69829.9bc416ac.0a7337bb.c63bb5fd"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python/keys.py",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 49,
+                            "endLine": 49,
+                            "startColumn": 11,
+                            "endColumn": 34
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "python/NonPqcEncryption",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm EdDSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm EdDSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/keys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 61,
+                  "endLine": 61,
+                  "startColumn": 11,
+                  "endColumn": 45
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "1fff10fe681e7bb30199154cbb6de82fd80194e059d7385cfad8e40016de1236",
+            "1": "8a30cfc6.51b5b6d5.85ec23ad.139c59a8.30c69829.57d888ee.bb2e157a.d46a569d.8a30cfc6.51b5b6d5.85ec23ad.139c59a8.30c69829.57d888ee.bb2e157a.d46a569d"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python/keys.py",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 61,
+                            "endLine": 61,
+                            "startColumn": 11,
+                            "endColumn": 45
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "go/NonPqcEncryption",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/main.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 55,
+                  "endLine": 55,
+                  "startColumn": 9,
+                  "endColumn": 18
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "e8d7a6c89b64648ba9e26d55154351fcf8d10503b83219b7055eff236567aa75",
+            "1": "ba03a4c9.e0beca80.45df3e14.1bac2a13.51a8f989.67ab4541.0fbd7062.5c311668.ba03a4c9.e0beca80.45df3e14.1bac2a13.51a8f989.67ab4541.0fbd7062.5c311668"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "go/main.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 55,
+                            "endLine": 55,
+                            "startColumn": 9,
+                            "endColumn": 18
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 231,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "go/NonPqcEncryption",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/main.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 65,
+                  "endLine": 65,
+                  "startColumn": 9,
+                  "endColumn": 20
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "7a7cf03833a330e48488a2222a954e23ac892bb184d45c35d2316b81f37e9c4c",
+            "1": "9652d092.e0beca80.45df3e14.1bac2a13.cedd14e7.67ab4541.860c51ff.5c311668.9652d092.e0beca80.45df3e14.1bac2a13.cedd14e7.67ab4541.860c51ff.5c311668"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "go/main.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 65,
+                            "endLine": 65,
+                            "startColumn": 9,
+                            "endColumn": 20
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 231,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "go/NonPqcEncryption",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/main.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 92,
+                  "endLine": 92,
+                  "startColumn": 20,
+                  "endColumn": 31
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "4d87cc0ccf972b5591327e2e6a6d4be42e78659f42400a3b64a961edb0bd41aa",
+            "1": "9652d092.e0beca80.45df3e14.1bac2a13.cedd14e7.67ab4541.860c51ff.5c311668.9652d092.e0beca80.45df3e14.1bac2a13.cedd14e7.67ab4541.860c51ff.5c311668"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "go/main.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 92,
+                            "endLine": 92,
+                            "startColumn": 20,
+                            "endColumn": 31
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 231,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "python/NonPqcEncryption",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/keys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "endLine": 67,
+                  "startColumn": 11,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "c65ea97d82b4034ccacdd98b6364474232705a287734947d00dbbe5cab8cdf65",
+            "1": "8a30cfc6.993139d5.85ec23ad.139c59a8.30c69829.57d888ee.fca83163.066fd3e3.8a30cfc6.993139d5.85ec23ad.139c59a8.30c69829.57d888ee.fca83163.066fd3e3"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python/keys.py",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 67,
+                            "endLine": 67,
+                            "startColumn": 11,
+                            "endColumn": 43
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "python/NonPqcEncryption",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm DSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm DSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/keys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 73,
+                  "endLine": 73,
+                  "startColumn": 11,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "1": "8a30cfc6.cffc9498.ecb1cdb0.139c59a8.30c69829.570d0a9a.0a7337bb.a9a0ca8d.8a30cfc6.cffc9498.ecb1cdb0.139c59a8.30c69829.570d0a9a.0a7337bb.a9a0ca8d",
+            "0": "ea767b55dbf83a8b5c38b1f44b87197bc7583cae0b9416c2c740ddb70a0e6a5d"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python/keys.py",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 73,
+                            "endLine": 73,
+                            "startColumn": 11,
+                            "endColumn": 35
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "python/NonPqcEncryption",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm DH. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm DH. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/keys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 79,
+                  "endLine": 79,
+                  "startColumn": 14,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "84d45da34db8fb5bd7f105b98cadd5c09f0bd7f5939ffcc21adcc3963d5e2858",
+            "1": "71122fcd.05ab70a2.ecb1cdb0.cac08231.d41e77b7.4f8342ec.51b4c2f8.cf543179.71122fcd.05ab70a2.ecb1cdb0.cac08231.d41e77b7.4f8342ec.51b4c2f8.cf543179"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "python/keys.py",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 79,
+                            "endLine": 79,
+                            "startColumn": 14,
+                            "endColumn": 36
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "go/NonPqcEncryption",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm EdDSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm EdDSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/main.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 70,
+                  "endLine": 70,
+                  "startColumn": 16,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "6564f79fd23f29ee004ae8088a62b4478d51376bc3d1b6f5720683d20df3f1c6",
+            "1": "c652b199.73eb5804.45df3e14.e22980a8.f1d9f854.67ab4541.860c51ff.1d874c72.c652b199.73eb5804.45df3e14.e22980a8.f1d9f854.67ab4541.860c51ff.1d874c72"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "go/main.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 70,
+                            "endLine": 70,
+                            "startColumn": 16,
+                            "endColumn": 35
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 231,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "go/NonPqcEncryption",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm EdDSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm EdDSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/main.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 71,
+                  "endLine": 71,
+                  "startColumn": 9,
+                  "endColumn": 21
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "a267283ce532c1a44be8e5e671dd55aa3385af05bc2782f90f9d9af12fba2837",
+            "1": "556df6d4.c55d47e1.8a70b4e1.035f7ced.967f9398.67ab4541.d6371baa.37d4bff0.556df6d4.c55d47e1.8a70b4e1.035f7ced.967f9398.67ab4541.d6371baa.37d4bff0"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "go/main.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 71,
+                            "endLine": 71,
+                            "startColumn": 9,
+                            "endColumn": 21
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 231,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "go/NonPqcEncryption",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm EdDSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm EdDSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/main.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 107,
+                  "endLine": 107,
+                  "startColumn": 16,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "1cfa0b1274f188eb211ede6295d6606c7ea23ed30cfbc19e0e6b1c47cbc88a43",
+            "1": "c652b199.73eb5804.45df3e14.e22980a8.f1d9f854.67ab4541.860c51ff.1d874c72.c652b199.73eb5804.45df3e14.e22980a8.f1d9f854.67ab4541.860c51ff.1d874c72"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "go/main.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 107,
+                            "endLine": 107,
+                            "startColumn": 16,
+                            "endColumn": 35
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 231,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "go/NonPqcEncryption",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm EdDSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm EdDSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/main.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 108,
+                  "endLine": 108,
+                  "startColumn": 18,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "1": "556df6d4.73eb5804.8a70b4e1.e22980a8.97bab992.67ab4541.ac941940.1d874c72.556df6d4.73eb5804.8a70b4e1.e22980a8.97bab992.67ab4541.ac941940.1d874c72",
+            "0": "0aa35a48e440cb12880dd629e18eb1e0a75d9143013b1066f311290acbc0ea7d"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "go/main.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 108,
+                            "endLine": 108,
+                            "startColumn": 18,
+                            "endColumn": 30
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 231,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "go/NonPqcEncryption",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm DSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm DSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/main.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 77,
+                  "endLine": 77,
+                  "startColumn": 12,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "1": "15219b53.73eb5804.45df3e14.6f6e1432.a00feffa.67ab4541.28f9eba2.8529488a.15219b53.73eb5804.45df3e14.6f6e1432.a00feffa.67ab4541.28f9eba2.8529488a",
+            "0": "e06015f7c9e281eea378bc823d78682059e49c8ad5da240b2639069e9bde38d4"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "go/main.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 77,
+                            "endLine": 77,
+                            "startColumn": 12,
+                            "endColumn": 34
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 231,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "go/NonPqcEncryption",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm DSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm DSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/main.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 81,
+                  "endLine": 81,
+                  "startColumn": 9,
+                  "endColumn": 24
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "a1a7a1106f9e846efcd9890a6230d0f6be7c917db3a6c91aad85e2130f9e0a55",
+            "1": "0120c889.73eb5804.8a70b4e1.e22980a8.a9da2313.67ab4541.860c51ff.1d874c72.0120c889.73eb5804.8a70b4e1.e22980a8.a9da2313.67ab4541.860c51ff.1d874c72"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "go/main.go",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 81,
+                            "endLine": 81,
+                            "startColumn": 9,
+                            "endColumn": 24
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 231,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "java/NonPqcEncryption",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/fixture/Keys.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 18,
+                  "startColumn": 9,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "aae23d9310561d6f07f6642f2914ac133fa8d64e9cde5b2558c1032a03eb560d",
+            "1": "d1a8d3ca.df6e08a7.55cff77a.e22980a8.fc03e9a8.80cb6bad.a3f0b3e7.54d46e25.d1a8d3ca.df6e08a7.55cff77a.8f744b73.fc03e9a8.80cb6bad.a3f0b3e7.54d46e25"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "java/src/main/java/fixture/Keys.java",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 18,
+                            "endLine": 18,
+                            "startColumn": 9,
+                            "endColumn": 23
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "java/NonPqcEncryption",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm RSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/fixture/Keys.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "endLine": 32,
+                  "startColumn": 9,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "d5e0917f8292f24bcaccfb78d88395608c1dcaa8024a86e129c09ac98ddae03b",
+            "1": "d1a8d3ca.df6e08a7.55cff77a.e22980a8.fc03e9a8.80cb6bad.a3f0b3e7.54d46e25.d1a8d3ca.df6e08a7.55cff77a.8f744b73.fc03e9a8.80cb6bad.a3f0b3e7.54d46e25"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "java/src/main/java/fixture/Keys.java",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 32,
+                            "endLine": 32,
+                            "startColumn": 9,
+                            "endColumn": 23
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "java/NonPqcEncryption",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm EC. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm EC. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/fixture/Keys.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 43,
+                  "endLine": 43,
+                  "startColumn": 9,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "1a396ac85f61b2c4a19c68fde87ddb572ef45ab508ae72011058f673cc5e809e",
+            "1": "e81b905b.83dbfe52.ae24e647.e22980a8.fc03e9a8.80cb6bad.a3f0b3e7.54d46e25.e81b905b.1cbd3ff4.ae24e647.e22980a8.fc03e9a8.ae332841.a3f0b3e7.54d46e25"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "java/src/main/java/fixture/Keys.java",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 43,
+                            "endLine": 43,
+                            "startColumn": 9,
+                            "endColumn": 23
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "java/NonPqcEncryption",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm EC. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm EC. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/fixture/Keys.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 61,
+                  "endLine": 61,
+                  "startColumn": 9,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "d9f3e672842bbb230135734e325143f270c3c925d949f5dea1da8a00469b813b",
+            "1": "e81b905b.83dbfe52.55cff77a.e22980a8.fc03e9a8.80cb6bad.a3f0b3e7.54d46e25.e81b905b.1cbd3ff4.55cff77a.e22980a8.fc03e9a8.ae332841.a3f0b3e7.54d46e25"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "java/src/main/java/fixture/Keys.java",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 61,
+                            "endLine": 61,
+                            "startColumn": 9,
+                            "endColumn": 23
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "java/NonPqcEncryption",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm EdDSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm EdDSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/fixture/Keys.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 71,
+                  "endLine": 71,
+                  "startColumn": 16,
+                  "endColumn": 44
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "a5f5538bf399ffb3ec1209444e0abf6a48c60bef414285d1982ceaed14f87ed4",
+            "1": "4fc80659.1cbd3ff4.55cff77a.e22980a8.f1d9f854.7f1a3bf5.034c5431.1d874c72.4fc80659.1cbd3ff4.55cff77a.e22980a8.f1d9f854.7f1a3bf5.034c5431.1d874c72"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "java/src/main/java/fixture/Keys.java",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 71,
+                            "endLine": 71,
+                            "startColumn": 16,
+                            "endColumn": 44
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "java/NonPqcEncryption",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/fixture/Keys.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 76,
+                  "endLine": 76,
+                  "startColumn": 16,
+                  "endColumn": 44
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "5959aee6d5fbc867d49c1196ad709bdc9e741f8ed3577c15a4a541343d3de012",
+            "1": "4fc80659.1cbd3ff4.55cff77a.80052faf.f1d9f854.f940a352.3e29be76.1d874c72.4fc80659.1cbd3ff4.55cff77a.80052faf.f1d9f854.f940a352.3e29be76.1d874c72"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "java/src/main/java/fixture/Keys.java",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 76,
+                            "endLine": 76,
+                            "startColumn": 16,
+                            "endColumn": 44
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "java/NonPqcEncryption",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm ECDH. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/fixture/Keys.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 105,
+                  "endLine": 105,
+                  "startColumn": 29,
+                  "endColumn": 57
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "3a266602eb4a1084c70fe486a34c7c89f37fd7093e5f375ea70690921de05a10",
+            "1": "19689298.5ed2d819.55cff77a.80052faf.3bc7aa73.f940a352.80d28ade.a04ff1b9.19689298.5ed2d819.55cff77a.80052faf.3bc7aa73.f940a352.80d28ade.a04ff1b9"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "java/src/main/java/fixture/Keys.java",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 105,
+                            "endLine": 105,
+                            "startColumn": 29,
+                            "endColumn": 57
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        },
+        {
+          "ruleId": "java/NonPqcEncryption",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Use of non-post-quantum cryptographic algorithm DSA. Consider upgrading to a quantum-resistant alternative.",
+            "markdown": "Use of non-post-quantum cryptographic algorithm DSA. Consider upgrading to a quantum-resistant alternative.",
+            "arguments": []
+          },
+          "locations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/fixture/Keys.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 81,
+                  "endLine": 81,
+                  "startColumn": 32,
+                  "endColumn": 60
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "0": "a6c6cfb4b97d0e24e5e09191de0830353987c3d3338a7187110a2fea541201b3",
+            "1": "19689298.d4ebd779.75a2ec8f.ede9cf8e.fc03e9a8.80cb6bad.a3f0b3e7.54d46e25.19689298.d4ebd779.75a2ec8f.ede9cf8e.fc03e9a8.80cb6bad.a3f0b3e7.54d46e25"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "id": 0,
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "java/src/main/java/fixture/Keys.java",
+                            "uriBaseId": "%SRCROOT%"
+                          },
+                          "region": {
+                            "startLine": 81,
+                            "endLine": 81,
+                            "startColumn": 32,
+                            "endColumn": 60
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "isAutofixable": true,
+            "priorityScore": 224,
+            "priorityScoreFactors": [
+              {
+                "label": true,
+                "type": "multipleOccurrence"
+              },
+              {
+                "label": true,
+                "type": "hotFileSource"
+              }
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "coverage": [
+          {
+            "files": 1,
+            "isSupported": true,
+            "lang": ".go",
+            "type": "SUPPORTED"
+          },
+          {
+            "files": 1,
+            "isSupported": true,
+            "lang": ".java",
+            "type": "SUPPORTED"
+          },
+          {
+            "files": 1,
+            "isSupported": true,
+            "lang": ".js",
+            "type": "SUPPORTED"
+          },
+          {
+            "files": 1,
+            "isSupported": true,
+            "lang": ".py",
+            "type": "SUPPORTED"
+          }
+        ]
+      },
+      "automationDetails": {
+        "id": "Snyk/Code/2026-12-04T20:18:36Z"
+      }
+    }
+  ]
+}
