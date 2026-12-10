@@ -400,7 +400,7 @@ func TestSnykCodeTestHandler(t *testing.T) {
 }
 
 // ruleFilterSarif has two NonPqcEncryption results (Python, Go) and one DangerousEval result.
-const ruleFilterSarif = `{"runs":[{"tool":{"driver":{"rules":[{"id":"python/NonPqcEncryption","shortDescription":{"text":"Use of non-post-quantum cryptography"},"properties":{"cwe":["CWE-327"],"categories":["Security"]}},{"id":"go/NonPqcEncryption","shortDescription":{"text":"Use of non-post-quantum cryptography"},"properties":{"cwe":["CWE-327"],"categories":["Security"]}},{"id":"javascript/DangerousEval","shortDescription":{"text":"Code Injection"},"properties":{"cwe":["CWE-94"],"categories":["Security"]}}]}},"results":[{"ruleId":"python/NonPqcEncryption","level":"note","message":{"text":"Use of non-post-quantum cryptographic algorithm RSA."},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"keys.py"},"region":{"startLine":4,"startColumn":1}}}]},{"ruleId":"go/NonPqcEncryption","level":"note","message":{"text":"Use of non-post-quantum cryptographic algorithm ECDH."},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"main.go"},"region":{"startLine":9,"startColumn":1}}}]},{"ruleId":"javascript/DangerousEval","level":"warning","message":{"text":"Unsanitized input flows into eval."},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"app.js"},"region":{"startLine":10,"startColumn":5}}}]}]}]}`
+const ruleFilterSarif = `{"runs":[{"tool":{"driver":{"rules":[{"id":"python/NonPqcEncryption","name":"NonPqcEncryption","shortDescription":{"text":"Use of non-post-quantum cryptography"},"properties":{"cwe":["CWE-327"],"categories":["Security"]}},{"id":"go/NonPqcEncryption","name":"NonPqcEncryption","shortDescription":{"text":"Use of non-post-quantum cryptography"},"properties":{"cwe":["CWE-327"],"categories":["Security"]}},{"id":"javascript/DangerousEval","name":"DangerousEval","shortDescription":{"text":"Code Injection"},"properties":{"cwe":["CWE-94"],"categories":["Security"]}}]}},"results":[{"ruleId":"python/NonPqcEncryption","level":"note","message":{"text":"Use of non-post-quantum cryptographic algorithm RSA."},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"keys.py"},"region":{"startLine":4,"startColumn":1}}}]},{"ruleId":"go/NonPqcEncryption","level":"note","message":{"text":"Use of non-post-quantum cryptographic algorithm ECDH."},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"main.go"},"region":{"startLine":9,"startColumn":1}}}]},{"ruleId":"javascript/DangerousEval","level":"warning","message":{"text":"Unsanitized input flows into eval."},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"app.js"},"region":{"startLine":10,"startColumn":5}}}]}]}]}`
 
 // callToolWithJSONArgs sends args through a JSON round trip, so arrays arrive as []any like in a real request.
 func callToolWithJSONArgs(t *testing.T, handler server.ToolHandlerFunc, args map[string]any) *mcp.CallToolResult {
@@ -423,9 +423,10 @@ func TestSnykCodeTestHandler_RuleIDs(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	testCases := []struct {
-		name          string
-		ruleIDs       any
-		expectedRules []string
+		name           string
+		ruleIDs        []string
+		expectedRules  []string
+		expectedFilter []string
 	}{
 		{
 			name:          "no rule_ids returns every finding",
@@ -438,19 +439,33 @@ func TestSnykCodeTestHandler_RuleIDs(t *testing.T) {
 			expectedRules: []string{"python/NonPqcEncryption", "go/NonPqcEncryption", "javascript/DangerousEval"},
 		},
 		{
-			name:          "bare rule name returns it in every language",
-			ruleIDs:       []string{"NonPqcEncryption"},
-			expectedRules: []string{"python/NonPqcEncryption", "go/NonPqcEncryption"},
+			name:          "empty-string entries are ignored",
+			ruleIDs:       []string{""},
+			expectedRules: []string{"python/NonPqcEncryption", "go/NonPqcEncryption", "javascript/DangerousEval"},
 		},
 		{
-			name:          "full rule ID returns only that rule",
-			ruleIDs:       []string{"javascript/DangerousEval"},
-			expectedRules: []string{"javascript/DangerousEval"},
+			name:           "bare rule name returns it in every language",
+			ruleIDs:        []string{"NonPqcEncryption"},
+			expectedRules:  []string{"python/NonPqcEncryption", "go/NonPqcEncryption"},
+			expectedFilter: []string{"NonPqcEncryption"},
 		},
 		{
-			name:          "unknown rule ID returns nothing",
-			ruleIDs:       []string{"python/DoesNotExist"},
-			expectedRules: []string{},
+			name:           "full rule ID returns only that rule",
+			ruleIDs:        []string{"javascript/DangerousEval"},
+			expectedRules:  []string{"javascript/DangerousEval"},
+			expectedFilter: []string{"javascript/DangerousEval"},
+		},
+		{
+			name:           "surrounding spaces and case are ignored",
+			ruleIDs:        []string{" nonpqcencryption ", "  "},
+			expectedRules:  []string{"python/NonPqcEncryption", "go/NonPqcEncryption"},
+			expectedFilter: []string{"nonpqcencryption"},
+		},
+		{
+			name:           "unknown rule ID returns nothing but still reports the filter",
+			ruleIDs:        []string{"python/DoesNotExist"},
+			expectedRules:  []string{},
+			expectedFilter: []string{"python/DoesNotExist"},
 		},
 	}
 
@@ -472,6 +487,7 @@ func TestSnykCodeTestHandler_RuleIDs(t *testing.T) {
 				gotRules = append(gotRules, issue.ID)
 			}
 			require.ElementsMatch(t, tc.expectedRules, gotRules)
+			require.Equal(t, tc.expectedFilter, enhanced.RuleIDsFilter)
 		})
 	}
 }
@@ -502,26 +518,6 @@ func TestSnykCodeTestHandler_PostProcessedParamsNeverReachCli(t *testing.T) {
 		require.NotContains(t, arg, "rule-ids")
 		require.NotContains(t, arg, "rule_ids")
 		require.NotContains(t, arg, "include-ignores")
-	}
-}
-
-func TestToStringSlice(t *testing.T) {
-	testCases := []struct {
-		name     string
-		value    any
-		expected []string
-	}{
-		{name: "nil", value: nil, expected: nil},
-		{name: "JSON array of strings", value: []any{"a", "b"}, expected: []string{"a", "b"}},
-		{name: "string slice", value: []string{"a", "", "b"}, expected: []string{"a", "b"}},
-		{name: "non-string and empty entries are skipped", value: []any{"a", 1, "", true, "b"}, expected: []string{"a", "b"}},
-		{name: "a plain string is not a list", value: "a", expected: nil},
-	}
-
-	for _, tc := range testCases {
-		t.Run(tc.name, func(t *testing.T) {
-			require.Equal(t, tc.expected, toStringSlice(tc.value))
-		})
 	}
 }
 
@@ -584,10 +580,13 @@ func TestSnykCodeAutoEnablement(t *testing.T) {
 	})
 
 	t.Run("Second call enables Snyk Code and retries scan", func(t *testing.T) {
+		if runtime.GOOS == "windows" {
+			t.Skip("the error-then-success mock CLI is a POSIX shell script")
+		}
 		// Simulate that we already prompted for this org (user said yes and called again)
 		snykCodeEnablementPrompted["test-org-enable"] = true
 
-		createMockSnykCliWithScript(t, fixture.snykCliPath, mockCliScriptErrorThenSuccess())
+		createMockSnykCliWithScript(t, fixture.snykCliPath, mockCliScriptErrorThenSuccess(t, `{"runs":[{"tool":{"driver":{"rules":[]}},"results":[]}]}`))
 
 		apiURL := createMockAPIServer(t, 201, map[string]interface{}{
 			"data": map[string]interface{}{
@@ -635,6 +634,49 @@ func TestSnykCodeAutoEnablement(t *testing.T) {
 		require.Contains(t, resultText, "Attempting to enable Snyk Code for organization")
 		require.Contains(t, resultText, "Snyk Code has been successfully enabled")
 		require.Contains(t, resultText, "Running scan")
+		require.NotContains(t, resultText, "Scan failed")
+	})
+
+	t.Run("Retried scan output is mapped and filtered", func(t *testing.T) {
+		if runtime.GOOS == "windows" {
+			t.Skip("the error-then-success mock CLI is a POSIX shell script")
+		}
+		snykCodeEnablementPrompted["test-org-retry-mapped"] = true
+
+		createMockSnykCliWithScript(t, fixture.snykCliPath, mockCliScriptErrorThenSuccess(t, ruleFilterSarif))
+
+		apiURL := createMockAPIServer(t, 201, map[string]interface{}{
+			"data": map[string]interface{}{
+				"type":       "sast_settings",
+				"id":         "test-org-retry-mapped",
+				"attributes": map[string]interface{}{"sast_enabled": true},
+			},
+		})
+
+		config := fixture.invocationContext.GetConfiguration()
+		config.Set(configuration.ORGANIZATION, "test-org-retry-mapped")
+		config.Set(configuration.AUTHENTICATION_TOKEN, "test-token")
+		config.Set(configuration.WEB_APP_URL, "https://app.snyk.io")
+		config.Set(configuration.API_URL, apiURL)
+
+		handler := fixture.binding.defaultHandler(fixture.invocationContext, *toolDef)
+		result := callToolWithJSONArgs(t, handler, map[string]any{"path": tmpDir, "rule_ids": []string{"NonPqcEncryption"}})
+		textContent, ok := result.Content[0].(mcp.TextContent)
+		require.True(t, ok)
+
+		// The enablement notice comes first, then the mapped scan result.
+		notice, scanJSON, found := strings.Cut(textContent.Text, "Running scan...\n\n")
+		require.True(t, found, textContent.Text)
+		require.Contains(t, notice, "Snyk Code has been successfully enabled")
+
+		var enhanced EnhancedScanResult
+		require.NoError(t, json.Unmarshal([]byte(strings.TrimSpace(scanJSON)), &enhanced))
+		require.Equal(t, []string{"NonPqcEncryption"}, enhanced.RuleIDsFilter)
+		gotRules := []string{}
+		for _, issue := range enhanced.Issues {
+			gotRules = append(gotRules, issue.ID)
+		}
+		require.ElementsMatch(t, []string{"python/NonPqcEncryption", "go/NonPqcEncryption"}, gotRules)
 	})
 
 	t.Run("Enable fails with 403 - provides manual instructions", func(t *testing.T) {
@@ -1420,21 +1462,6 @@ func TestBuildCommand(t *testing.T) {
 			},
 			expected: []string{"snyk", "test"},
 		},
-		{
-			name:    "Array Parameters are never passed to the CLI",
-			cliPath: "snyk",
-			command: []string{"code", "test"},
-			convertedToolParams: map[string]convertedToolParameter{
-				"rule-ids": {
-					SnykMcpToolParameter: SnykMcpToolParameter{
-						Name: "rule-ids",
-						Type: "array",
-					},
-					value: []any{"NonPqcEncryption"},
-				},
-			},
-			expected: []string{"snyk", "code", "test"},
-		},
 	}
 
 	for _, tc := range testCases {
@@ -1547,11 +1574,14 @@ exit /b 2
 	require.NoError(t, err)
 }
 
-// mockCliScriptErrorThenSuccess returns a bash script that errors on first call, succeeds on retry
-func mockCliScriptErrorThenSuccess() string {
-	return `#!/bin/bash
-# Use a unique temp file for this test run
-FLAG_FILE="/tmp/snyk_test_retry_$$"
+// mockCliScriptErrorThenSuccess returns a bash script that errors on its first call and prints
+// successOutput on the retry. The calls are separate processes, so they share state through a
+// flag file in a per-test directory.
+func mockCliScriptErrorThenSuccess(t *testing.T, successOutput string) string {
+	t.Helper()
+	flagFile := filepath.Join(t.TempDir(), "retry.flag")
+	return fmt.Sprintf(`#!/bin/bash
+FLAG_FILE=%q
 
 # First invocation returns error with exit code 2
 if [ ! -f "$FLAG_FILE" ]; then
@@ -1562,10 +1592,9 @@ if [ ! -f "$FLAG_FILE" ]; then
 fi
 
 # Second invocation (retry) returns success
-rm -f "$FLAG_FILE"
-echo '{"runs":[{"tool":{"driver":{"rules":[]}},"results":[]}]}'
+echo '%s'
 exit 0
-`
+`, flagFile, successOutput)
 }
 
 // mockCliScriptAlwaysError returns a bash script that always errors

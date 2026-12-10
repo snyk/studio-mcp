@@ -18,14 +18,16 @@ package code
 
 import (
 	"encoding/json"
+	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"unicode/utf8"
 
-	codeClientSarif "github.com/snyk/code-client-go/sarif"
 	"github.com/rs/zerolog"
+	codeClientSarif "github.com/snyk/code-client-go/sarif"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -104,11 +106,7 @@ func TestConvertSARIFJSONToIssues_RuleIDs(t *testing.T) {
 			for _, issue := range issues {
 				seenRules[issue.ID] = true
 			}
-			var gotRules []string
-			for id := range seenRules {
-				gotRules = append(gotRules, id)
-			}
-			require.ElementsMatch(t, tc.expectedRules, gotRules)
+			require.ElementsMatch(t, tc.expectedRules, slices.Collect(maps.Keys(seenRules)))
 		})
 	}
 }
@@ -148,8 +146,11 @@ func buildSarif(t *testing.T, results ...sarifResult) []byte {
 	var doc codeClientSarif.SarifDocument
 	run := codeClientSarif.Run{}
 	for _, r := range results {
+		// Like Snyk Code, name the rule after its ID without the language prefix.
+		_, ruleName, _ := strings.Cut(r.ruleID, "/")
 		run.Tool.Driver.Rules = append(run.Tool.Driver.Rules, codeClientSarif.Rule{
 			ID:               r.ruleID,
+			Name:             ruleName,
 			ShortDescription: codeClientSarif.ShortDescription{Text: "Short description"},
 			Properties:       codeClientSarif.RuleProperties{Categories: []string{r.category}, Cwe: []string{"CWE-327"}},
 		})
@@ -239,26 +240,69 @@ func TestConvertSARIFJSONToIssues_FilterRunsBeforePathDecoding(t *testing.T) {
 	})
 }
 
-func Test_matchesRuleID(t *testing.T) {
+func TestConvertSARIFJSONToIssues_RuleIDsIncludeTestFileVariant(t *testing.T) {
+	logger := zerolog.Nop()
+	sarif := buildSarif(t,
+		sarifResult{ruleID: "javascript/HardcodedSecret", category: "Security", uri: "app.js", message: "in source"},
+		sarifResult{ruleID: "javascript/HardcodedSecret/test", category: "Security", uri: "app.test.js", message: "in a test"},
+		sarifResult{ruleID: "javascript/DangerousEval/test", category: "Security", uri: "eval.test.js", message: "other rule"},
+	)
+
 	testCases := []struct {
-		name     string
-		ruleID   string
-		wanted   []string
-		expected bool
+		name          string
+		ruleIDs       []string
+		expectedFiles []string
 	}{
-		{name: "empty list matches everything", ruleID: "go/NonPqcEncryption", wanted: nil, expected: true},
-		{name: "exact full ID", ruleID: "go/NonPqcEncryption", wanted: []string{"go/NonPqcEncryption"}, expected: true},
-		{name: "bare name", ruleID: "go/NonPqcEncryption", wanted: []string{"NonPqcEncryption"}, expected: true},
-		{name: "full ID of another language", ruleID: "go/NonPqcEncryption", wanted: []string{"java/NonPqcEncryption"}, expected: false},
-		{name: "case differs", ruleID: "go/NonPqcEncryption", wanted: []string{"nonpqcencryption"}, expected: false},
-		{name: "substring", ruleID: "go/NonPqcEncryption", wanted: []string{"Pqc"}, expected: false},
-		{name: "rule ID without a prefix", ruleID: "NonPqcEncryption", wanted: []string{"NonPqcEncryption"}, expected: true},
-		{name: "one of several", ruleID: "go/NonPqcEncryption", wanted: []string{"Other", "NonPqcEncryption"}, expected: true},
+		{name: "rule name", ruleIDs: []string{"HardcodedSecret"}, expectedFiles: []string{"app.js", "app.test.js"}},
+		{name: "full rule ID", ruleIDs: []string{"javascript/HardcodedSecret"}, expectedFiles: []string{"app.js", "app.test.js"}},
+		{name: "test-file variant only", ruleIDs: []string{"HardcodedSecret/test"}, expectedFiles: []string{"app.test.js"}},
+		{name: "the suffix alone matches nothing", ruleIDs: []string{"test"}, expectedFiles: nil},
 	}
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			require.Equal(t, tc.expected, matchesRuleID(tc.ruleID, tc.wanted))
+			issues, err := ConvertSARIFJSONToIssues(&logger, sarif, "", ConvertOptions{RuleIDs: tc.ruleIDs})
+			require.NoError(t, err)
+			var files []string
+			for _, issue := range issues {
+				files = append(files, issue.FilePath)
+			}
+			require.ElementsMatch(t, tc.expectedFiles, files)
+		})
+	}
+}
+
+func Test_matchesRule(t *testing.T) {
+	testCases := []struct {
+		name     string
+		ruleID   string
+		ruleName string
+		wanted   []string
+		expected bool
+	}{
+		{name: "empty list matches everything", ruleID: "go/NonPqcEncryption", ruleName: "NonPqcEncryption", wanted: nil, expected: true},
+		{name: "exact full ID", ruleID: "go/NonPqcEncryption", ruleName: "NonPqcEncryption", wanted: []string{"go/NonPqcEncryption"}, expected: true},
+		{name: "rule name", ruleID: "go/NonPqcEncryption", ruleName: "NonPqcEncryption", wanted: []string{"NonPqcEncryption"}, expected: true},
+		{name: "full ID of another language", ruleID: "go/NonPqcEncryption", ruleName: "NonPqcEncryption", wanted: []string{"java/NonPqcEncryption"}, expected: false},
+		{name: "case is ignored for the name", ruleID: "go/NonPqcEncryption", ruleName: "NonPqcEncryption", wanted: []string{"nonpqcencryption"}, expected: true},
+		{name: "case is ignored for the full ID", ruleID: "go/NonPqcEncryption", ruleName: "NonPqcEncryption", wanted: []string{"Go/NONPQCENCRYPTION"}, expected: true},
+		{name: "case is ignored for a test variant", ruleID: "javascript/HardcodedSecret/test", ruleName: "HardcodedSecret/test", wanted: []string{"hardcodedsecret"}, expected: true},
+		{name: "substring", ruleID: "go/NonPqcEncryption", ruleName: "NonPqcEncryption", wanted: []string{"Pqc"}, expected: false},
+		{name: "one of several", ruleID: "go/NonPqcEncryption", ruleName: "NonPqcEncryption", wanted: []string{"Other", "NonPqcEncryption"}, expected: true},
+		{name: "rule ID without a prefix", ruleID: "NonPqcEncryption", wanted: []string{"NonPqcEncryption"}, expected: true},
+		{name: "no name: an entry is not matched against the ID's last part", ruleID: "go/NonPqcEncryption", wanted: []string{"NonPqcEncryption"}, expected: false},
+		{name: "no name: an empty entry matches nothing", ruleID: "go/NonPqcEncryption", wanted: []string{""}, expected: false},
+		{name: "test variant by its full ID", ruleID: "javascript/HardcodedSecret/test", ruleName: "HardcodedSecret/test", wanted: []string{"javascript/HardcodedSecret/test"}, expected: true},
+		{name: "test variant by its name", ruleID: "javascript/HardcodedSecret/test", ruleName: "HardcodedSecret/test", wanted: []string{"HardcodedSecret/test"}, expected: true},
+		{name: "test variant by the base full ID", ruleID: "javascript/HardcodedSecret/test", ruleName: "HardcodedSecret/test", wanted: []string{"javascript/HardcodedSecret"}, expected: true},
+		{name: "test variant by the base name", ruleID: "javascript/HardcodedSecret/test", ruleName: "HardcodedSecret/test", wanted: []string{"HardcodedSecret"}, expected: true},
+		{name: "test variant not by the suffix alone", ruleID: "javascript/HardcodedSecret/test", ruleName: "HardcodedSecret/test", wanted: []string{"test"}, expected: false},
+		{name: "a test-variant entry does not select the base rule", ruleID: "javascript/HardcodedSecret", ruleName: "HardcodedSecret", wanted: []string{"HardcodedSecret/test"}, expected: false},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			require.Equal(t, tc.expected, matchesRule(tc.ruleID, tc.ruleName, tc.wanted))
 		})
 	}
 }

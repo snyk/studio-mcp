@@ -264,20 +264,19 @@ func (m *McpLLMBinding) defaultHandler(invocationCtx workflow.InvocationContext,
 		if err != nil {
 			return nil, err
 		}
-		mapOpts := MapOptions{}
+		var mapOpts MapOptions
 		if toolDef.Name == ToolName.CodeTest {
-			if param, exists := params["include-ignores"]; exists {
-				if value, parsable := param.value.(bool); value && parsable {
-					mapOpts.IncludeIgnores = true
-					// deleting the key to not include in the CLI run
-					delete(params, "include-ignores")
+			// These are applied in Go after the scan, so they are removed before the CLI run.
+			if includeIgnores, _ := params["include-ignores"].value.(bool); includeIgnores {
+				mapOpts.IncludeIgnores = true
+				delete(params, "include-ignores")
+			}
+			for _, ruleID := range coerceStringSlice(params["rule-ids"].value) {
+				if ruleID = strings.TrimSpace(ruleID); ruleID != "" {
+					mapOpts.RuleIDs = append(mapOpts.RuleIDs, ruleID)
 				}
 			}
-			if param, exists := params["rule-ids"]; exists {
-				mapOpts.RuleIDs = toStringSlice(param.value)
-				// applied in Go after the scan, never passed to the CLI
-				delete(params, "rule-ids")
-			}
+			delete(params, "rule-ids")
 		}
 
 		trustDisabled := invocationCtx.GetConfiguration().GetBool(trust.DisableTrustFlag) || toolDef.IgnoreTrust
@@ -308,6 +307,8 @@ func (m *McpLLMBinding) defaultHandler(invocationCtx workflow.InvocationContext,
 		// Run the command
 		output, err := m.runSnyk(ctx, invocationCtx, workingDir, args)
 		success := (err == nil)
+		// notice is shown before the mapped scan output, e.g. to say Snyk Code was just enabled.
+		var notice string
 
 		if err != nil {
 			// No output from CLI, return Err
@@ -317,7 +318,7 @@ func (m *McpLLMBinding) defaultHandler(invocationCtx workflow.InvocationContext,
 
 			// Try Snyk Code auto-enable for snyk-code-0005 error
 			if strings.Contains(strings.ToLower(output), CodeAutoEnablementError) && toolDef.Name == ToolName.CodeTest {
-				output, success = m.tryAutoEnableSnykCodeAndRetry(ctx, invocationCtx, &logger, workingDir, args, output)
+				output, notice, success = m.tryAutoEnableSnykCodeAndRetry(ctx, invocationCtx, &logger, workingDir, args, output)
 			}
 
 			// Return error if not recovered (either non-code-0005 error or failed auto-enable/retry)
@@ -327,30 +328,9 @@ func (m *McpLLMBinding) defaultHandler(invocationCtx workflow.InvocationContext,
 		}
 
 		// Success path: enhance output and handle file output
-		output = m.enhanceOutput(&logger, toolDef, output, success, workingDir, mapOpts)
+		output = notice + m.enhanceOutput(&logger, toolDef, output, success, workingDir, mapOpts)
 		return m.handleSuccessOutput(invocationCtx, logger, workingDir, toolDef, output)
 	}
-}
-
-// toStringSlice converts a JSON array argument to a string slice,
-// skipping non-string and empty entries.
-func toStringSlice(value any) []string {
-	var out []string
-	switch v := value.(type) {
-	case []string:
-		for _, s := range v {
-			if s != "" {
-				out = append(out, s)
-			}
-		}
-	case []any:
-		for _, item := range v {
-			if s, ok := item.(string); ok && s != "" {
-				out = append(out, s)
-			}
-		}
-	}
-	return out
 }
 
 func handleFileOutput(logger zerolog.Logger, invocationCtx workflow.InvocationContext, workingDir string, toolDef SnykMcpToolsDefinition, toolOutput string) (string, error) {
@@ -381,7 +361,10 @@ func (m *McpLLMBinding) enhanceOutput(logger *zerolog.Logger, toolDef SnykMcpToo
 // tryAutoEnableSnykCodeAndRetry handles Snyk Code enablement with user confirmation.
 // On first encounter, it prompts the user for confirmation. On subsequent calls (after user confirms),
 // it attempts to enable Snyk Code and retry the scan.
-func (m *McpLLMBinding) tryAutoEnableSnykCodeAndRetry(ctx context.Context, invocationCtx workflow.InvocationContext, logger *zerolog.Logger, workingDir string, args []string, output string) (string, bool) {
+// On success it returns the retried scan's output and, separately, the notice to show before it,
+// so the caller can map the scan output on its own. Otherwise it returns output with an explanation
+// appended, and an empty notice.
+func (m *McpLLMBinding) tryAutoEnableSnykCodeAndRetry(ctx context.Context, invocationCtx workflow.InvocationContext, logger *zerolog.Logger, workingDir string, args []string, output string) (scanOutput, notice string, success bool) {
 	config := invocationCtx.GetEngine().GetConfiguration()
 	orgId := config.GetString(configuration.ORGANIZATION)
 	appUrl := config.GetString(configuration.WEB_APP_URL)
@@ -389,7 +372,7 @@ func (m *McpLLMBinding) tryAutoEnableSnykCodeAndRetry(ctx context.Context, invoc
 	// No organization ID - provide manual enablement instructions
 	if orgId == "" {
 		output += fmt.Sprintf("\n\nSnyk Code is not enabled for your organization.\nTo activate Snyk Code, visit %s/manage/snyk-code?from=mcp or ask your administrator.", appUrl)
-		return output, false
+		return output, "", false
 	}
 
 	// Check if we've already prompted for this org - if so, user has confirmed and we should proceed
@@ -413,7 +396,7 @@ If the user says NO:
 - They can enable it manually at: %s/manage/snyk-code?from=mcp, or disable the snyk_code_scan tool in their MCP server configuration`, orgId, appUrl)
 
 		output += confirmationPrompt
-		return output, false
+		return output, "", false
 	}
 
 	// User has confirmed - proceed with enablement
@@ -427,7 +410,7 @@ If the user says NO:
 		delete(snykCodeEnablementPrompted, orgId)
 		output += fmt.Sprintf("\n\nFailed to enable Snyk Code: %s", enableErr.Error())
 		output += fmt.Sprintf("\nTo activate Snyk Code manually, visit %s/manage/snyk-code?from=mcp or ask your administrator.", appUrl)
-		return output, false
+		return output, "", false
 	}
 
 	// Clear the prompted state after successful enablement
@@ -440,11 +423,10 @@ If the user says NO:
 	retryOutput, retryErr := m.runSnyk(ctx, invocationCtx, workingDir, args)
 	if retryErr != nil {
 		output += fmt.Sprintf("Scan failed: %s\n%s", retryErr.Error(), retryOutput)
-		return output, false
+		return output, "", false
 	}
 
-	output += retryOutput
-	return output, true
+	return retryOutput, output, true
 }
 
 // handleSuccessOutput handles file output or returns direct output

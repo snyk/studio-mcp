@@ -32,24 +32,31 @@ type IgnoreDetails struct {
 type ConvertOptions struct {
 	// IncludeIgnores keeps results that are suppressed (ignored) in Snyk.
 	IncludeIgnores bool
-	// RuleIDs, when non-empty, keeps only results whose rule ID matches an entry.
-	// An entry matches the full rule ID (e.g. "python/NonPqcEncryption") or, when it
-	// has no language prefix (e.g. "NonPqcEncryption"), the part after the "/".
+	// RuleIDs, when non-empty, keeps only results of a matching rule; see matchesRule.
 	RuleIDs []string
 }
 
-// matchesRuleID reports whether ruleID is selected by the wanted list.
-// An empty list selects every rule.
-func matchesRuleID(ruleID string, wanted []string) bool {
+// testRuleSuffix ends the ID and name of the rule variant Snyk Code uses for
+// findings in test files, e.g. "javascript/HardcodedSecret/test".
+const testRuleSuffix = "/test"
+
+// matchesRule reports whether a rule is selected by the wanted list. An entry
+// selects the rule when it equals, ignoring case, the rule's ID (e.g.
+// "python/NonPqcEncryption") or its name, which has no language prefix (e.g.
+// "NonPqcEncryption"). Entries also select the test-file variant of a rule,
+// whose ID and name end in "/test". An empty list selects every rule.
+func matchesRule(ruleID, ruleName string, wanted []string) bool {
 	if len(wanted) == 0 {
 		return true
 	}
-	name := ruleID
-	if i := strings.LastIndex(ruleID, "/"); i >= 0 {
-		name = ruleID[i+1:]
-	}
-	for _, w := range wanted {
-		if w == ruleID || (!strings.Contains(w, "/") && w == name) {
+	for _, candidate := range []string{ruleID, ruleName} {
+		if candidate == "" {
+			continue
+		}
+		base := strings.TrimSuffix(candidate, testRuleSuffix)
+		if slices.ContainsFunc(wanted, func(w string) bool {
+			return strings.EqualFold(w, candidate) || strings.EqualFold(w, base)
+		}) {
 			return true
 		}
 	}
@@ -172,9 +179,10 @@ func (s *SarifConverter) toIssues(baseDir types.FilePath, opts ConvertOptions) (
 	r := runs[0]
 	var errs error
 	for _, result := range r.Results {
+		testRule := s.getRule(r, result.RuleID)
 		// Filter before decoding paths, so an undecodable path in an
 		// unrequested result can't discard the requested ones.
-		if !matchesRuleID(result.RuleID, opts.RuleIDs) {
+		if !matchesRule(result.RuleID, testRule.Name, opts.RuleIDs) {
 			continue
 		}
 		for _, loc := range result.Locations {
@@ -208,8 +216,6 @@ func (s *SarifConverter) toIssues(baseDir types.FilePath, opts ConvertOptions) (
 					Character: int(endCol),
 				},
 			}
-
-			testRule := s.getRule(r, result.RuleID)
 
 			// only process security issues
 			isSecurityType := s.isSecurityIssue(testRule)

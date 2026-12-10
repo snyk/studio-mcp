@@ -36,10 +36,12 @@ type EnhancedScanResult struct {
 	Success        bool              `json:"success"`
 	IssueCount     int               `json:"issueCount"`
 	Issues         []types.IssueData `json:"issues"`
+	// RuleIDsFilter lists the rule IDs the issues were filtered by, so a filtered
+	// result with no issues can be told apart from a clean scan.
+	RuleIDsFilter []string `json:"ruleIdsFilter,omitempty"`
 }
 
-// MapOptions carries tool params that are applied in Go after the CLI run,
-// instead of being passed to the CLI.
+// MapOptions controls which issues the output mappers keep from the CLI output.
 type MapOptions struct {
 	// IncludeIgnores keeps issues that are ignored in Snyk.
 	IncludeIgnores bool
@@ -83,14 +85,12 @@ func extractSCAIssues(logger *zerolog.Logger, result *EnhancedScanResult, workDi
 
 // extractSASTIssues extracts issues from SAST scan output
 func extractSASTIssues(logger *zerolog.Logger, result *EnhancedScanResult, workDir string, opts MapOptions) {
-	issues, err := code.ConvertSARIFJSONToIssues(logger, []byte(result.OriginalOutput), workDir, code.ConvertOptions{
-		IncludeIgnores: opts.IncludeIgnores,
-		RuleIDs:        opts.RuleIDs,
-	})
+	issues, err := code.ConvertSARIFJSONToIssues(logger, []byte(result.OriginalOutput), workDir, code.ConvertOptions(opts))
 	if err != nil {
 		logger.Err(err).Msg("Failed to convert SARIF output to issues")
 		return
 	}
+	result.RuleIDsFilter = opts.RuleIDs
 	result.Issues = issues
 	result.IssueCount = len(result.Issues)
 }
