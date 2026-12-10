@@ -36,10 +36,21 @@ type EnhancedScanResult struct {
 	Success        bool              `json:"success"`
 	IssueCount     int               `json:"issueCount"`
 	Issues         []types.IssueData `json:"issues"`
+	// RuleIDsFilter lists the rule IDs the issues were filtered by, so a filtered
+	// result with no issues can be told apart from a clean scan.
+	RuleIDsFilter []string `json:"ruleIdsFilter,omitempty"`
+}
+
+// MapOptions controls which issues the output mappers keep from the CLI output.
+type MapOptions struct {
+	// IncludeIgnores keeps issues that are ignored in Snyk.
+	IncludeIgnores bool
+	// RuleIDs keeps only Snyk Code issues with a matching rule ID. Ignored by SCA.
+	RuleIDs []string
 }
 
 // mapScanResponse maps the scan output to an enhanced format for LLMs
-func mapScanResponse(logger *zerolog.Logger, toolDef SnykMcpToolsDefinition, output string, success bool, workDir string, includeIgnores bool) string {
+func mapScanResponse(logger *zerolog.Logger, toolDef SnykMcpToolsDefinition, output string, success bool, workDir string, opts MapOptions) string {
 	mapperFunc, ok := outputMapperMap[toolDef.OutputMapper]
 	if !ok || !IsJSON(output) {
 		return output
@@ -51,7 +62,7 @@ func mapScanResponse(logger *zerolog.Logger, toolDef SnykMcpToolsDefinition, out
 		Issues:         []types.IssueData{},
 	}
 
-	mapperFunc(logger, &result, workDir, includeIgnores)
+	mapperFunc(logger, &result, workDir, opts)
 
 	enhancedJSON, err := json.Marshal(result)
 	if err != nil {
@@ -62,8 +73,8 @@ func mapScanResponse(logger *zerolog.Logger, toolDef SnykMcpToolsDefinition, out
 }
 
 // extractSCAIssues extracts structured issue data from SCA JSON output
-func extractSCAIssues(logger *zerolog.Logger, result *EnhancedScanResult, workDir string, includeIgnores bool) {
-	issues, err := oss.ConvertOssJsonToIssues(workDir, []byte(result.OriginalOutput), includeIgnores)
+func extractSCAIssues(logger *zerolog.Logger, result *EnhancedScanResult, workDir string, opts MapOptions) {
+	issues, err := oss.ConvertOssJsonToIssues(workDir, []byte(result.OriginalOutput), opts.IncludeIgnores)
 	if err != nil {
 		logger.Err(err).Msg("Failed to unmarshal SCA JSON output")
 		return
@@ -73,11 +84,13 @@ func extractSCAIssues(logger *zerolog.Logger, result *EnhancedScanResult, workDi
 }
 
 // extractSASTIssues extracts issues from SAST scan output
-func extractSASTIssues(logger *zerolog.Logger, result *EnhancedScanResult, workDir string, includeIgnores bool) {
-	issues, err := code.ConvertSARIFJSONToIssues(logger, []byte(result.OriginalOutput), workDir, includeIgnores)
+func extractSASTIssues(logger *zerolog.Logger, result *EnhancedScanResult, workDir string, opts MapOptions) {
+	issues, err := code.ConvertSARIFJSONToIssues(logger, []byte(result.OriginalOutput), workDir, code.ConvertOptions(opts))
 	if err != nil {
+		logger.Err(err).Msg("Failed to convert SARIF output to issues")
 		return
 	}
+	result.RuleIDsFilter = opts.RuleIDs
 	result.Issues = issues
 	result.IssueCount = len(result.Issues)
 }

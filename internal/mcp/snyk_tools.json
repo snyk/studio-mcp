@@ -255,7 +255,7 @@
     },
     {
       "name": "snyk_code_scan",
-      "description": "Performs Static Application Security Testing (SAST) directly from the Snyk MCP. It analyzes an application's source code with a SAST scan to identify security vulnerabilities and weaknesses without executing the code. \nWhen to use: During local development, developers can run it on their feature branches for immediate feedback, or after you generate new code files. \nHow to use: Test directory: run snyk_code_scan with parameter <path>, add parameters as needed. \nLanguages that Snyk supports: Apex, C/C++, Dart and Flutter, Elixir, Go, Groovy, Java and Kotlin, Javascript, .NET, PHP, Python, Ruby, Rust, Scala, Swift and Objective-C, Typescript, VB.NET",
+      "description": "Performs Static Application Security Testing (SAST) directly from the Snyk MCP. It analyzes an application's source code with a SAST scan to identify security vulnerabilities and weaknesses without executing the code. \nWhen to use: During local development, developers can run it on their feature branches for immediate feedback, or after you generate new code files. \nHow to use: Test directory: run snyk_code_scan with parameter <path>, add parameters as needed. \nIt also reports public-key cryptography that is not post-quantum safe (rule `NonPqcEncryption`, Low severity), which needs a post-quantum migration plan. \nLanguages that Snyk supports: Apex, C/C++, Dart and Flutter, Elixir, Go, Groovy, Java and Kotlin, Javascript, .NET, PHP, Python, Ruby, Rust, Scala, Swift and Objective-C, Typescript, VB.NET",
       "command": [
         "code",
         "test"
@@ -288,13 +288,22 @@
           "name": "severity_threshold",
           "type": "string",
           "isRequired": false,
-          "description": "Reports only vulnerabilities that meet or exceed the specified severity level. Accepted values: `low`, `medium`, `high`. Snyk Code configuration issues do not use the `critical` severity level."
+          "description": "Reports only vulnerabilities that meet or exceed the specified severity level. Accepted values: `low`, `medium`, `high`. Snyk Code configuration issues do not use the `critical` severity level. Thresholds above `low` hide Low-severity findings, such as post-quantum cryptography findings. Omit this parameter when auditing cryptography."
         },
         {
           "name": "include_ignores",
           "type": "boolean",
           "isRequired": false,
           "description": "Include ignored vulnerabilities in the output."
+        },
+        {
+          "name": "rule_ids",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "isRequired": false,
+          "description": "Return only findings whose rule ID is in this list. An entry without a language prefix (e.g. `NonPqcEncryption`) matches that rule in every language. An entry also matches the rule's findings in test files, which Snyk Code reports under the same rule ID with a `/test` suffix. Matching ignores case and surrounding spaces. The response's `ruleIdsFilter` field lists the filter that was applied."
         },
         {
           "name": "debug",
